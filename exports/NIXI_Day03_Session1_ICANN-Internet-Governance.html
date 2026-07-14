@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIXI Day 03 — ICANN & Internet Governance</title>
+  <meta name="author" content="Abhay Gupta" />
+  <meta name="description" content="NIXI Internship Day 03 — ICANN, Internet Governance & Multistakeholder Model by Mr. Brijesh Jain" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary:   #0F4C81;
+      --secondary: #0099CC;
+      --success:   #2E7D32;
+      --warning:   #F57C00;
+      --text:      #222222;
+      --bg:        #FAFBFC;
+      --surface:   #FFFFFF;
+      --border:    #D1D5DB;
+      --code-bg:   #F6F8FA;
+      --row-even:  #E8F4FD;
+      --row-odd:   #FAFBFC;
+      --callout:   #EBF5FB;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 10.5pt; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #dce4ed;
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ── Page ── */
+    .page { width: 210mm; min-height: 297mm; margin: 20px auto; background: var(--surface); box-shadow: 0 4px 32px rgba(15,76,129,.18); }
+
+    /* ── Header ── */
+    .doc-header {
+      background: linear-gradient(135deg, #0a3560 0%, var(--primary) 55%, #006b9e 100%);
+      color: #fff;
+      padding: 26px 36px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      overflow: hidden;
+    }
+    .doc-header::before {
+      content:''; position:absolute; top:-50px; right:-50px;
+      width:200px; height:200px; border-radius:50%;
+      background:rgba(255,255,255,.05);
+    }
+    .doc-header::after {
+      content:''; position:absolute; bottom:-70px; right:100px;
+      width:260px; height:260px; border-radius:50%;
+      background:rgba(255,255,255,.04);
+    }
+    .hl-org  { font-size:8pt; font-weight:500; letter-spacing:2px; text-transform:uppercase; opacity:.8; margin-bottom:5px; }
+    .hl-title{ font-size:19pt; font-weight:700; line-height:1.2; margin-bottom:4px; }
+    .hl-sub  { font-size:10pt; font-weight:400; opacity:.88; }
+    .hl-badge{ display:inline-block; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.3); border-radius:20px; padding:3px 12px; font-size:7.5pt; font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-top:8px; }
+    .hr-right{ text-align:right; font-size:8.5pt; opacity:.85; line-height:2; flex-shrink:0; }
+    .hr-right strong { font-weight:600; }
+
+    /* ── TOC ── */
+    .toc { padding:18px 36px 14px; background:var(--bg); border-bottom:2px solid var(--row-even); }
+    .toc-title { font-size:8.5pt; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--primary); margin-bottom:10px; }
+    .toc-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:3px 18px; }
+    .toc-item { font-size:8pt; color:var(--secondary); text-decoration:none; display:flex; align-items:center; gap:5px; padding:2px 0; }
+    .toc-item:hover { color:var(--primary); }
+    .toc-num  { font-weight:700; color:var(--primary); font-size:7.5pt; min-width:16px; }
+
+    /* ── Content ── */
+    .content { padding:26px 36px 24px; }
+
+    /* ── Meta row ── */
+    .meta-row { display:flex; gap:20px; flex-wrap:wrap; background:var(--callout); border:1px solid #c8e3f5; border-radius:8px; padding:11px 18px; margin-bottom:22px; }
+    .meta-item { font-size:9pt; }
+    .meta-item .lbl { font-weight:700; color:var(--primary); margin-right:4px; }
+
+    /* ── Headings ── */
+    h2 { font-size:13.5pt; font-weight:700; color:var(--primary); margin:26px 0 10px; padding-bottom:6px; border-bottom:3px solid var(--secondary); display:flex; align-items:center; gap:8px; }
+    h2:first-of-type { margin-top:0; }
+    h3 { font-size:10.5pt; font-weight:600; color:var(--primary); margin:18px 0 7px; padding-left:9px; border-left:3px solid var(--secondary); }
+
+    /* ── Text ── */
+    p  { margin-bottom:9px; font-size:10pt; }
+    ul, ol { margin:7px 0 9px 20px; }
+    li { margin-bottom:4px; font-size:10pt; line-height:1.6; }
+    strong { font-weight:600; }
+
+    /* ── Callout ── */
+    .callout { background:var(--callout); border-left:4px solid var(--secondary); border-radius:0 7px 7px 0; padding:10px 15px; margin:12px 0; font-size:9.5pt; color:#1a4a70; }
+
+    /* ── Tables ── */
+    .tw { overflow-x:auto; margin:12px 0; border-radius:8px; box-shadow:0 2px 10px rgba(15,76,129,.10); }
+    table { width:100%; border-collapse:collapse; font-size:9.5pt; border-radius:8px; overflow:hidden; }
+    thead tr { background:var(--primary); color:#fff; }
+    thead th { padding:9px 13px; font-weight:600; font-size:9pt; text-align:left; }
+    tbody tr:nth-child(odd)  { background:var(--row-odd); }
+    tbody tr:nth-child(even) { background:var(--row-even); }
+    tbody td { padding:7px 13px; border-bottom:1px solid #e2e8f0; vertical-align:top; font-size:9.5pt; }
+    tbody td code { font-size:8pt; }
+
+    /* ── Code ── */
+    pre { background:var(--code-bg); border:1px solid var(--border); border-radius:6px; padding:13px 17px; font-family:'JetBrains Mono',monospace; font-size:8.5pt; margin:11px 0; line-height:1.7; color:#24292e; }
+    code { font-family:'JetBrains Mono',monospace; font-size:8pt; background:var(--code-bg); border:1px solid var(--border); border-radius:3px; padding:1px 5px; color:#c0392b; }
+    pre code { background:none; border:none; padding:0; color:inherit; font-size:inherit; }
+
+    /* ── Two-col ── */
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0; }
+    .three-col { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:12px 0; }
+
+    /* ── Stat cards ── */
+    .stat-card { background:var(--callout); border:1px solid #c8e3f5; border-radius:8px; padding:12px 14px; font-size:9pt; }
+    .stat-num  { font-size:13pt; font-weight:700; color:var(--secondary); display:block; margin-bottom:3px; }
+
+    /* ── Glossary ── */
+    .glossary-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; }
+    .gl-item { display:flex; gap:10px; padding:6px 0; border-bottom:1px solid #eef2f7; font-size:9pt; }
+    .gl-item:nth-child(odd)  { padding-right:16px; }
+    .gl-key { font-family:'JetBrains Mono',monospace; font-size:8pt; color:var(--primary); font-weight:600; min-width:72px; }
+
+    /* ── Key Takeaways ── */
+    .takeaway-list { list-style:none; margin:0; }
+    .takeaway-list li { display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px solid #eef2f7; font-size:9.5pt; }
+    .takeaway-list li:last-child { border-bottom:none; }
+    .tk-num { background:var(--primary); color:#fff; border-radius:50%; width:22px; height:22px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:8pt; font-weight:700; margin-top:1px; }
+
+    /* ── Divider ── */
+    hr { border:none; border-top:1.5px solid #e2e8f0; margin:20px 0; }
+
+    /* ── Footer ── */
+    .doc-footer { background:var(--primary); color:rgba(255,255,255,.75); font-size:8pt; padding:10px 36px; display:flex; justify-content:space-between; align-items:center; }
+    .doc-footer strong { color:#fff; }
+
+    /* ── Print ── */
+    @media print {
+      body { background:#fff; }
+      .page { width:100%; margin:0; box-shadow:none; }
+      h2, h3 { page-break-after:avoid; }
+      table, pre, .stat-card, .callout { page-break-inside:avoid; }
+      .print-btn { display:none; }
+      @page { size:A4 portrait; margin:0; }
+    }
+    .print-btn {
+      position:fixed; bottom:26px; right:26px;
+      background:var(--primary); color:#fff; border:none; border-radius:50px;
+      padding:12px 24px; font-family:'Inter',sans-serif; font-size:10pt; font-weight:600;
+      cursor:pointer; box-shadow:0 4px 18px rgba(15,76,129,.35);
+      display:flex; align-items:center; gap:7px; transition:all .2s; z-index:100;
+    }
+    .print-btn:hover { background:var(--secondary); transform:translateY(-2px); }
+  </style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">🖨️ Save as PDF</button>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="doc-header">
+    <div>
+      <div class="hl-org">National Internet Exchange of India (NIXI)</div>
+      <div class="hl-title">NIXI Internet Governance Internship</div>
+      <div class="hl-sub">Day 03 &mdash; ICANN &amp; Internet Governance</div>
+      <div class="hl-badge">🎓 Internship Notes</div>
+    </div>
+    <div class="hr-right">
+      <strong>Author:</strong> Abhay Gupta<br/>
+      <strong>Speaker:</strong> Mr. Brijesh Jain<br/>
+      <strong>Date:</strong> 14 July 2026<br/>
+      <strong>Session:</strong> Day 03
+    </div>
+  </header>
+
+  <!-- TOC -->
+  <nav class="toc">
+    <div class="toc-title">📋 Table of Contents</div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#governance"><span class="toc-num">01</span> Internet Governance</a>
+      <a class="toc-item" href="#icann"><span class="toc-num">05</span> ICANN & IANA</a>
+      <a class="toc-item" href="#rirs"><span class="toc-num">09</span> RIRs & IP Addressing</a>
+      <a class="toc-item" href="#evolution"><span class="toc-num">02</span> Evolution of the Internet</a>
+      <a class="toc-item" href="#model"><span class="toc-num">06</span> Multistakeholder Model</a>
+      <a class="toc-item" href="#dns"><span class="toc-num">10</span> DNS & Security</a>
+      <a class="toc-item" href="#india"><span class="toc-num">03</span> Internet in India</a>
+      <a class="toc-item" href="#community"><span class="toc-num">07</span> ICANN Community</a>
+      <a class="toc-item" href="#glossary"><span class="toc-num">11</span> Glossary</a>
+      <a class="toc-item" href="#whaticann"><span class="toc-num">04</span> What is ICANN?</a>
+      <a class="toc-item" href="#lifecycle"><span class="toc-num">08</span> Domain Lifecycle</a>
+      <a class="toc-item" href="#takeaways"><span class="toc-num">12</span> Key Takeaways</a>
+    </div>
+  </nav>
+
+  <main class="content">
+
+    <!-- Meta -->
+    <div class="meta-row">
+      <div class="meta-item"><span class="lbl">📅 Date:</span>14 July 2026</div>
+      <div class="meta-item"><span class="lbl">🎤 Speaker:</span>Mr. Brijesh Jain</div>
+      <div class="meta-item"><span class="lbl">🏢 Org:</span>ICANN / NIXI</div>
+      <div class="meta-item"><span class="lbl">📌 Topic:</span>ICANN &amp; Internet Governance</div>
+    </div>
+
+    <!-- 01 Internet Governance -->
+    <section id="governance">
+      <h2>🌐 What is Internet Governance?</h2>
+      <p>The development and application of shared <strong>principles, policies, standards, and decision-making processes</strong> that shape how the Internet operates globally.</p>
+      <div class="three-col">
+        <div class="callout" style="margin:0;text-align:center;">🏛️<br/><strong>Governments</strong></div>
+        <div class="callout" style="margin:0;text-align:center;">🏢<br/><strong>Private Sector</strong></div>
+        <div class="callout" style="margin:0;text-align:center;">🔧<br/><strong>Technical Community</strong></div>
+        <div class="callout" style="margin:0;text-align:center;">🤝<br/><strong>Civil Society</strong></div>
+        <div class="callout" style="margin:0;text-align:center;">🎓<br/><strong>Academia</strong></div>
+        <div class="callout" style="margin:0;text-align:center;">👤<br/><strong>End Users</strong></div>
+      </div>
+    </section>
+
+    <hr/>
+
+    <!-- 02 Evolution -->
+    <section id="evolution">
+      <h2>🕰️ Evolution of the Internet</h2>
+      <div class="tw"><table>
+        <thead><tr><th>Year</th><th>Milestone</th></tr></thead>
+        <tbody>
+          <tr><td>1969</td><td>ARPANET — first packet-switched network</td></tr>
+          <tr><td>1983</td><td>TCP/IP adopted as standard protocol</td></tr>
+          <tr><td>1984</td><td>Domain Name System (DNS) introduced</td></tr>
+          <tr><td>1989</td><td>World Wide Web invented</td></tr>
+          <tr><td>1990s</td><td>Commercial Internet begins</td></tr>
+          <tr><td>1998</td><td>ICANN established</td></tr>
+          <tr><td>2006</td><td>Internet Governance Forum (IGF) launched</td></tr>
+          <tr><td>Ongoing</td><td>IPv6 deployment · AI &amp; Internet Governance</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <hr/>
+
+    <!-- 03 India -->
+    <section id="india">
+      <h2>🇮🇳 History of the Internet in India</h2>
+      <div class="tw"><table>
+        <thead><tr><th>Milestone</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>ERNET</td><td>India's first academic research network</td></tr>
+          <tr><td>1995</td><td>VSNL launched public Internet services</td></tr>
+          <tr><td>Late 1990s</td><td>Privatization of Internet services</td></tr>
+          <tr><td>2003</td><td>Formation of NIXI</td></tr>
+          <tr><td>2005</td><td>.IN Registry modernization under NIXI</td></tr>
+          <tr><td>Ongoing</td><td>Growth of Digital India initiative</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <hr/>
+
+    <!-- 04 ICANN -->
+    <section id="whaticann">
+      <h2>🌍 What is ICANN?</h2>
+      <p><strong>Internet Corporation for Assigned Names and Numbers</strong></p>
+      <div class="two-col">
+        <div class="tw" style="margin:0;"><table>
+          <thead><tr><th>Field</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Founded</td><td>1998</td></tr>
+            <tr><td>HQ</td><td>Los Angeles, California, USA</td></tr>
+            <tr><td>Nature</td><td>Non-profit organization</td></tr>
+            <tr><td>Mission</td><td>One global, interoperable Internet</td></tr>
+          </tbody>
+        </table></div>
+        <div>
+          <div class="callout" style="margin:0 0 10px;">
+            <strong>✅ ICANN Coordinates:</strong><br/>
+            Domain Names &amp; DNS · Root Zone · IP Allocation via IANA/RIRs · Protocol Parameters
+          </div>
+          <div class="callout" style="margin:0; border-color:#e57373; background:#fdecea; color:#7f1d1d;">
+            <strong>❌ ICANN Does NOT:</strong><br/>
+            Control content · Regulate websites · Control governments · Own the Internet
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr/>
+
+    <!-- 05 IANA -->
+    <section id="icann">
+      <h2>🔢 IANA Functions</h2>
+      <p><strong>Internet Assigned Numbers Authority</strong> — performed by <strong>PTI (Public Technical Identifiers)</strong> under ICANN.</p>
+      <div class="tw"><table>
+        <thead><tr><th>Function</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Root Zone Management</td><td>Manages the DNS root zone file</td></tr>
+          <tr><td>IP Address Allocation</td><td>Allocates large blocks to the 5 RIRs</td></tr>
+          <tr><td>Autonomous System Numbers</td><td>Assigns ASNs to networks globally</td></tr>
+          <tr><td>Protocol Parameter Registry</td><td>Maintains IETF protocol parameters</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <hr/>
+
+    <!-- 06 Multistakeholder -->
+    <section id="model">
+      <h2>⭐ Multistakeholder Model</h2>
+      <p>Instead of only governments deciding — <strong>everyone participates</strong> through a bottom-up, consensus-driven process.</p>
+      <pre>Governments → Private Sector → Technical Community
+      → Civil Society → Academia → End Users</pre>
+
+      <div class="two-col">
+        <div>
+          <h3>Advantages</h3>
+          <ul>
+            <li>✔ Open &amp; Transparent</li>
+            <li>✔ Inclusive</li>
+            <li>✔ Consensus-driven</li>
+            <li>✔ Bottom-up</li>
+            <li>✔ Global Participation</li>
+          </ul>
+        </div>
+        <div class="tw" style="margin:0; align-self:start;">
+          <table>
+            <thead><tr><th>Multistakeholder</th><th>Multilateral</th></tr></thead>
+            <tbody>
+              <tr><td>Everyone participates</td><td>Governments only</td></tr>
+              <tr><td>Bottom-up</td><td>Top-down</td></tr>
+              <tr><td>Consensus-based</td><td>Treaty-based</td></tr>
+              <tr><td>Flexible</td><td>Political</td></tr>
+              <tr><td>Used by ICANN</td><td>Used by UN</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <hr/>
+
+    <!-- 07 Community -->
+    <section id="community">
+      <h2>🏛️ ICANN Community Structure</h2>
+
+      <h3>Supporting Organizations</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Org</th><th>Full Name</th><th>Responsible For</th></tr></thead>
+        <tbody>
+          <tr><td><strong>GNSO</strong></td><td>Generic Names Supporting Organization</td><td>Generic TLDs — .com, .org, .net, .app</td></tr>
+          <tr><td><strong>ccNSO</strong></td><td>Country Code Names Supporting Organization</td><td>Country domains — .in, .uk, .jp</td></tr>
+          <tr><td><strong>ASO</strong></td><td>Address Supporting Organization</td><td>Global IP address policies (works with 5 RIRs)</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Advisory Committees</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Committee</th><th>Full Name</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td><strong>GAC</strong></td><td>Governmental Advisory Committee</td><td>Public policy, national interest, security — India participates here</td></tr>
+          <tr><td><strong>ALAC</strong></td><td>At-Large Advisory Committee</td><td>End-user representation</td></tr>
+          <tr><td><strong>SSAC</strong></td><td>Security and Stability Advisory Committee</td><td>Security &amp; stability issues</td></tr>
+          <tr><td><strong>RSSAC</strong></td><td>Root Server System Advisory Committee</td><td>Root server operations</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>ICANN Public Meetings &amp; India</h3>
+      <div class="two-col">
+        <div class="callout" style="margin:0;">
+          <strong>Held 3 times/year:</strong><br/>
+          1. Community Forum<br/>
+          2. Policy Forum<br/>
+          3. Annual General Meeting
+        </div>
+        <div class="tw" style="margin:0;">
+          <table>
+            <thead><tr><th>Year</th><th>City</th><th>Event</th></tr></thead>
+            <tbody>
+              <tr><td>2008</td><td>New Delhi</td><td>ICANN 30</td></tr>
+              <tr><td>2016</td><td>Hyderabad</td><td>ICANN 57</td></tr>
+              <tr><td>2026</td><td>Mumbai</td><td><strong>ICANN 85</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <hr/>
+
+    <!-- 08 Domain Lifecycle -->
+    <section id="lifecycle">
+      <h2>🔄 Domain Name Lifecycle &amp; Registry vs Registrar</h2>
+      <div class="two-col">
+        <div>
+          <pre>Available
+    ↓
+Registered
+    ↓
+  Active
+    ↓
+ Expired
+    ↓
+Grace Period
+    ↓
+ Redemption
+    ↓
+  Delete
+    ↓
+Available</pre>
+        </div>
+        <div>
+          <div class="tw" style="margin:0 0 10px;">
+            <table>
+              <thead><tr><th></th><th>Registry</th><th>Registrar</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Role</strong></td><td>Maintains TLD database</td><td>Sells to end users</td></tr>
+                <tr><td><strong>Example</strong></td><td>NIXI (.IN)</td><td>GoDaddy, Namecheap</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout" style="margin:0; font-size:9pt;">
+            <strong>EPP — Extensible Provisioning Protocol</strong><br/>
+            Port: TCP 700<br/>
+            Functions: Register · Renew · Transfer · Update · Delete
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr/>
+
+    <!-- 09 RIRs -->
+    <section id="rirs">
+      <h2>🌍 Regional Internet Registries &amp; IP Addressing</h2>
+
+      <h3>Five RIRs — Under ASO</h3>
+      <div class="tw"><table>
+        <thead><tr><th>RIR</th><th>Region</th></tr></thead>
+        <tbody>
+          <tr><td><strong>APNIC</strong></td><td>Asia Pacific — India falls here</td></tr>
+          <tr><td><strong>ARIN</strong></td><td>North America</td></tr>
+          <tr><td><strong>RIPE NCC</strong></td><td>Europe, Middle East, Central Asia</td></tr>
+          <tr><td><strong>AFRINIC</strong></td><td>Africa</td></tr>
+          <tr><td><strong>LACNIC</strong></td><td>Latin America &amp; Caribbean</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>IPv4 Exhaustion &amp; IPv6</h3>
+      <div class="two-col">
+        <div class="stat-card">
+          <span class="stat-num">IPv4</span>
+          32-bit · ~4.3 Billion addresses · <strong>Now exhausted</strong><br/>
+          Market value: ~$30–60 per IP address
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">IPv6</span>
+          128-bit · Virtually unlimited addresses<br/>
+          Benefits: No NAT · Better routing · Scalability · <strong>Future of the Internet</strong>
+        </div>
+      </div>
+    </section>
+
+    <hr/>
+
+    <!-- 10 DNS -->
+    <section id="dns">
+      <h2>🔒 DNS Hierarchy &amp; Security</h2>
+      <div class="two-col">
+        <div>
+          <h3>DNS Hierarchy</h3>
+          <pre>Root (.)
+  ├── .com / .org / .net
+  ├── .in  ← NIXI
+  └── [domain]
+        └── [subdomain]
+              └── Website</pre>
+          <div class="callout" style="margin:0; font-size:9pt;">
+            <strong>Root Servers:</strong> 13 logical (A–M), using <strong>Anycast</strong> routing · Thousands of physical nodes worldwide
+          </div>
+        </div>
+        <div>
+          <h3>DNSSEC</h3>
+          <div class="callout" style="margin:0 0 10px; border-color:#e57373; background:#fdecea; color:#7f1d1d;">
+            <strong>🚫 Prevents:</strong><br/>
+            DNS Spoofing · Cache Poisoning
+          </div>
+          <div class="callout" style="margin:0;">
+            <strong>✅ Provides:</strong><br/>
+            Data Integrity · Authentication
+          </div>
+          <h3 style="margin-top:14px;">Internet Standards</h3>
+          <ul style="font-size:9.5pt;">
+            <li><strong>IETF</strong> — develops Internet standards</li>
+            <li><strong>RFC</strong> — published standards documents</li>
+            <li><strong>IAB</strong> — architectural oversight</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr/>
+
+    <!-- 11 Glossary -->
+    <section id="glossary">
+      <h2>📖 Glossary of Important Terms</h2>
+      <div class="glossary-grid">
+        <div class="gl-item"><span class="gl-key">ICANN</span><span>Internet Corp. for Assigned Names &amp; Numbers</span></div>
+        <div class="gl-item"><span class="gl-key">IANA</span><span>Internet Assigned Numbers Authority</span></div>
+        <div class="gl-item"><span class="gl-key">PTI</span><span>Public Technical Identifiers</span></div>
+        <div class="gl-item"><span class="gl-key">DNS</span><span>Domain Name System</span></div>
+        <div class="gl-item"><span class="gl-key">DNSSEC</span><span>DNS Security Extensions</span></div>
+        <div class="gl-item"><span class="gl-key">RIR</span><span>Regional Internet Registry</span></div>
+        <div class="gl-item"><span class="gl-key">ASN</span><span>Autonomous System Number</span></div>
+        <div class="gl-item"><span class="gl-key">EPP</span><span>Extensible Provisioning Protocol</span></div>
+        <div class="gl-item"><span class="gl-key">GNSO</span><span>Generic Names Supporting Organization</span></div>
+        <div class="gl-item"><span class="gl-key">ccNSO</span><span>Country Code Names Supporting Org.</span></div>
+        <div class="gl-item"><span class="gl-key">ASO</span><span>Address Supporting Organization</span></div>
+        <div class="gl-item"><span class="gl-key">ALAC</span><span>At-Large Advisory Committee</span></div>
+        <div class="gl-item"><span class="gl-key">GAC</span><span>Governmental Advisory Committee</span></div>
+        <div class="gl-item"><span class="gl-key">SSAC</span><span>Security &amp; Stability Advisory Committee</span></div>
+        <div class="gl-item"><span class="gl-key">RSSAC</span><span>Root Server System Advisory Committee</span></div>
+        <div class="gl-item"><span class="gl-key">IETF</span><span>Internet Engineering Task Force</span></div>
+        <div class="gl-item"><span class="gl-key">IAB</span><span>Internet Architecture Board</span></div>
+        <div class="gl-item"><span class="gl-key">RFC</span><span>Request for Comments</span></div>
+        <div class="gl-item"><span class="gl-key">IGF</span><span>Internet Governance Forum</span></div>
+        <div class="gl-item"><span class="gl-key">NAT</span><span>Network Address Translation</span></div>
+      </div>
+    </section>
+
+    <hr/>
+
+    <!-- 12 Takeaways -->
+    <section id="takeaways">
+      <h2>💡 Key Takeaways</h2>
+      <ul class="takeaway-list">
+        <li><div class="tk-num">1</div><div>ICANN <strong>coordinates — but does not control</strong> the Internet.</div></li>
+        <li><div class="tk-num">2</div><div>The Internet is governed through the <strong>multistakeholder model</strong> — governments, private sector, technical community, civil society, academia, and users all contribute.</div></li>
+        <li><div class="tk-num">3</div><div><strong>IANA functions</strong> are performed by PTI under ICANN — covering root zone, IP allocation, ASNs, and protocol parameters.</div></li>
+        <li><div class="tk-num">4</div><div><strong>NIXI</strong> manages India's <code>.IN</code> and <code>.भारत</code> domains and participates in the ICANN ecosystem.</div></li>
+        <li><div class="tk-num">5</div><div><strong>IPv6</strong> is the long-term solution to IPv4 exhaustion — India and NIXI are actively promoting adoption.</div></li>
+        <li><div class="tk-num">6</div><div><strong>DNS</strong> is one of the Internet's most critical infrastructure components — DNSSEC secures it.</div></li>
+        <li><div class="tk-num">7</div><div>Open standards, transparency, and collaboration — via IETF and IGF — are the foundation of Internet governance.</div></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="doc-footer">
+    <span>NIXI Internship Notes &nbsp;•&nbsp; Day 03 &nbsp;•&nbsp; <strong>Abhay Gupta</strong></span>
+    <span>Speaker: Mr. Brijesh Jain &nbsp;•&nbsp; 14 July 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>

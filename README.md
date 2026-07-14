@@ -27,6 +27,7 @@ NIXI_Intern_Work/
 |-----|------|-------|---------|-------|
 | 01  | 2026-07-14 | ICANN & Internet Governance | — | [Day 01](daily-logs/day-01.md) |
 | 02  | 2026-07-14 | .IN Domain & NIXI Registry Operations | Mr. Rishabh Dhaniya | [Day 02](daily-logs/day-02.md) |
+| 03  | 2026-07-14 | ICANN & Internet Governance | Mr. Brijesh Jain | [Day 03](daily-logs/day-03.md) |
 
 ---
 

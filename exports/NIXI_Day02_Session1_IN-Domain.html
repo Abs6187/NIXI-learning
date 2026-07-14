@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIXI Day 02 — About .IN Domain & NIXI Registry</title>
+  <meta name="author" content="Abhay Gupta" />
+  <meta name="description" content="NIXI Internship Day 02 Session Notes — .IN ccTLD, DNS Infrastructure & NIXI Registry Operations by Mr. Rishabh Dhaniya" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── CSS Variables (PDF_RULES.md palette) ─── */
+    :root {
+      --primary:    #0F4C81;
+      --secondary:  #0099CC;
+      --success:    #2E7D32;
+      --warning:    #F57C00;
+      --text:       #222222;
+      --bg:         #FAFBFC;
+      --surface:    #FFFFFF;
+      --border:     #D1D5DB;
+      --code-bg:    #F6F8FA;
+      --row-even:   #E8F4FD;
+      --row-odd:    #FAFBFC;
+      --callout-bg: #EBF5FB;
+      --shadow:     0 2px 12px rgba(15,76,129,0.10);
+    }
+
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-size: 10.5pt; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #e8edf2;
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ─── Page Wrapper ─── */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 20px auto;
+      background: var(--surface);
+      padding: 0;
+      box-shadow: 0 4px 32px rgba(15,76,129,0.18);
+      position: relative;
+    }
+
+    /* ─── Header Banner ─── */
+    .doc-header {
+      background: linear-gradient(135deg, var(--primary) 0%, #1a6bb5 60%, var(--secondary) 100%);
+      color: white;
+      padding: 28px 36px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      overflow: hidden;
+    }
+    .doc-header::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+    .doc-header::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: 80px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .header-left .org {
+      font-size: 8.5pt;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.82;
+      margin-bottom: 6px;
+    }
+    .header-left .title {
+      font-size: 18pt;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .header-left .subtitle {
+      font-size: 10pt;
+      font-weight: 400;
+      opacity: 0.88;
+    }
+    .header-right {
+      text-align: right;
+      font-size: 8.5pt;
+      opacity: 0.85;
+      line-height: 1.9;
+      flex-shrink: 0;
+    }
+    .header-right strong { font-weight: 600; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 7.5pt;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    /* ─── Table of Contents ─── */
+    .toc-section {
+      padding: 20px 36px 16px;
+      border-bottom: 2px solid var(--row-even);
+      background: var(--row-odd);
+    }
+    .toc-title {
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px 24px;
+    }
+    .toc-item {
+      font-size: 8.5pt;
+      color: var(--secondary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 0;
+      transition: color 0.2s;
+    }
+    .toc-item:hover { color: var(--primary); }
+    .toc-item .toc-num {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 7.5pt;
+      min-width: 18px;
+    }
+    .toc-item .toc-dots {
+      flex: 1; border-bottom: 1px dotted var(--border); margin: 0 4px;
+    }
+    .toc-item .toc-pg { font-size: 7.5pt; color: #888; }
+
+    /* ─── Content Body ─── */
+    .content { padding: 28px 36px 24px; }
+
+    /* ─── Section Headings ─── */
+    h2 {
+      font-size: 14pt;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 28px 0 12px;
+      padding-bottom: 7px;
+      border-bottom: 3px solid var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h2:first-of-type { margin-top: 0; }
+
+    h3 {
+      font-size: 11pt;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 20px 0 8px;
+      padding-left: 10px;
+      border-left: 3px solid var(--secondary);
+    }
+
+    /* ─── Meta Info Row ─── */
+    .meta-row {
+      display: flex;
+      gap: 24px;
+      background: var(--callout-bg);
+      border: 1px solid #c8e3f5;
+      border-radius: 8px;
+      padding: 12px 18px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .meta-item { font-size: 9pt; }
+    .meta-item .label {
+      font-weight: 700;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    /* ─── Paragraphs & Lists ─── */
+    p { margin-bottom: 10px; font-size: 10pt; }
+    ul, ol { margin: 8px 0 10px 22px; }
+    li { margin-bottom: 5px; font-size: 10pt; line-height: 1.6; }
+    strong { font-weight: 600; color: #111; }
+
+    /* ─── Callout / Note Box ─── */
+    .callout {
+      background: var(--callout-bg);
+      border-left: 4px solid var(--secondary);
+      border-radius: 0 8px 8px 0;
+      padding: 11px 16px;
+      margin: 14px 0;
+      font-size: 9.5pt;
+      color: #1a4a70;
+    }
+    .callout strong { color: var(--primary); }
+
+    /* ─── Code Blocks ─── */
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt;
+      overflow-x: auto;
+      margin: 12px 0;
+      line-height: 1.7;
+      color: #24292e;
+    }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 1px 5px;
+      color: #c0392b;
+    }
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    /* ─── Tables ─── */
+    .table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 8px; box-shadow: var(--shadow); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5pt;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    thead tr {
+      background: var(--primary);
+      color: white;
+    }
+    thead th {
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 9pt;
+      text-align: left;
+      letter-spacing: 0.3px;
+    }
+    tbody tr:nth-child(odd)  { background: var(--row-odd); }
+    tbody tr:nth-child(even) { background: var(--row-even); }
+    tbody tr:hover { background: #d6eaf8; }
+    tbody td {
+      padding: 8px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    tbody td code { font-size: 8pt; }
+
+    /* ─── DNS Flow Diagram ─── */
+    .dns-flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      padding: 18px 0;
+      margin: 14px 0;
+    }
+    .flow-node {
+      background: white;
+      border: 2px solid var(--secondary);
+      border-radius: 8px;
+      padding: 8px 28px;
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: var(--primary);
+      min-width: 220px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,153,204,0.12);
+    }
+    .flow-node.highlight {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+    .flow-node.end {
+      background: var(--success);
+      border-color: var(--success);
+      color: white;
+    }
+    .flow-arrow {
+      font-size: 16pt;
+      color: var(--secondary);
+      line-height: 1;
+      margin: 2px 0;
+    }
+
+    /* ─── Fact Cards ─── */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .fact-card {
+      background: var(--callout-bg);
+      border: 1px solid #c8e3f5;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 9pt;
+    }
+    .fact-num {
+      font-weight: 700;
+      color: var(--secondary);
+      font-size: 11pt;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* ─── Q&A Section ─── */
+    .qa-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid #eef2f7;
+    }
+    .qa-num {
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      width: 22px; height: 22px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8pt;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+    .qa-text { font-size: 9.5pt; }
+
+    /* ─── Divider ─── */
+    hr {
+      border: none;
+      border-top: 1.5px solid #e2e8f0;
+      margin: 22px 0;
+    }
+
+    /* ─── Footer ─── */
+    .doc-footer {
+      background: var(--primary);
+      color: rgba(255,255,255,0.75);
+      font-size: 8pt;
+      padding: 10px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0;
+    }
+    .doc-footer strong { color: white; }
+
+    /* ─── Print Styles ─── */
+    @media print {
+      body { background: white; }
+      .page {
+        width: 100%;
+        margin: 0;
+        box-shadow: none;
+        min-height: auto;
+      }
+      h2, h3 { page-break-after: avoid; }
+      table { page-break-inside: avoid; }
+      .table-wrap { box-shadow: none; }
+      pre { page-break-inside: avoid; }
+      .facts-grid { page-break-inside: avoid; }
+      .print-btn { display: none; }
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+    }
+
+    /* ─── Print Button ─── */
+    .print-btn {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 13px 26px;
+      font-family: 'Inter', sans-serif;
+      font-size: 10pt;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(15,76,129,0.35);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      z-index: 100;
+    }
+    .print-btn:hover {
+      background: var(--secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(0,153,204,0.4);
+    }
+  </style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">
+  🖨️ Save as PDF
+</button>
+
+<div class="page">
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="doc-header">
+    <div class="header-left">
+      <div class="org">National Internet Exchange of India (NIXI)</div>
+      <div class="title">NIXI Internet Governance Internship</div>
+      <div class="subtitle">Day 02 &mdash; Session 1: About .IN Domain &amp; NIXI Registry</div>
+      <div class="badge">🎓 Internship Notes</div>
+    </div>
+    <div class="header-right">
+      <strong>Author:</strong> Abhay Gupta<br/>
+      <strong>Speaker:</strong> Mr. Rishabh Dhaniya<br/>
+      <strong>Date:</strong> 14 July 2026<br/>
+      <strong>Session:</strong> 1 of Day 02
+    </div>
+  </header>
+
+  <!-- ═══ TABLE OF CONTENTS ═══ -->
+  <nav class="toc-section">
+    <div class="toc-title">📋 Table of Contents</div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#takeaways">
+        <span class="toc-num">01</span> Key Takeaways
+        <span class="toc-dots"></span><span class="toc-pg">p.1</span>
+      </a>
+      <a class="toc-item" href="#dns-records">
+        <span class="toc-num">04</span> DNS Records
+        <span class="toc-dots"></span><span class="toc-pg">p.2</span>
+      </a>
+      <a class="toc-item" href="#technical">
+        <span class="toc-num">02</span> Technical Concepts
+        <span class="toc-dots"></span><span class="toc-pg">p.1</span>
+      </a>
+      <a class="toc-item" href="#infrastructure">
+        <span class="toc-num">05</span> .IN Registry Infrastructure
+        <span class="toc-dots"></span><span class="toc-pg">p.2</span>
+      </a>
+      <a class="toc-item" href="#dns-flow">
+        <span class="toc-num">03</span> DNS Resolution Flow
+        <span class="toc-dots"></span><span class="toc-pg">p.1</span>
+      </a>
+      <a class="toc-item" href="#security">
+        <span class="toc-num">06</span> DNS Security &amp; SEO
+        <span class="toc-dots"></span><span class="toc-pg">p.3</span>
+      </a>
+      <a class="toc-item" href="#glossary">
+        <span class="toc-num">07</span> Glossary of Terms
+        <span class="toc-dots"></span><span class="toc-pg">p.3</span>
+      </a>
+      <a class="toc-item" href="#questions">
+        <span class="toc-num">08</span> Questions Asked
+        <span class="toc-dots"></span><span class="toc-pg">p.4</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ═══ BODY ═══ -->
+  <main class="content">
+
+    <!-- Meta Row -->
+    <div class="meta-row">
+      <div class="meta-item"><span class="label">📅 Date:</span>14 July 2026</div>
+      <div class="meta-item"><span class="label">🎤 Speaker:</span>Mr. Rishabh Dhaniya</div>
+      <div class="meta-item"><span class="label">🏢 Org:</span>NIXI (.IN Registry)</div>
+      <div class="meta-item"><span class="label">📌 Topic:</span>.IN ccTLD, DNS &amp; Registry Ops</div>
+    </div>
+
+    <!-- ─── 01: Key Takeaways ─── -->
+    <section id="takeaways">
+      <h2>📌 Key Takeaways</h2>
+      <ul>
+        <li><strong>NIXI</strong> (National Internet Exchange of India) manages the <code>.IN</code> country-code Top-Level Domain (ccTLD).</li>
+        <li><code>.IN</code> represents <strong>India's digital identity</strong> on the Internet.</li>
+        <li>NIXI operates the <em>.IN Registry</em> — not the websites registered under <code>.in</code>.</li>
+      </ul>
+
+      <h3>History of the .IN Registry</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Period</th><th>Organization</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1989 – 2002</td><td>NCST</td><td>National Centre for Software Technology</td></tr>
+            <tr><td>2002 – 2004</td><td>C-DAC</td><td>After NCST merged into C-DAC</td></tr>
+            <tr><td>2005 – Present</td><td><strong>NIXI</strong></td><td>Official .IN Registry Operator</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>📝 Important:</strong> NIXI manages the database and infrastructure of the <code>.IN</code> domain registry. The actual websites under <code>.in</code> are operated independently by their respective owners.
+      </div>
+    </section>
+
+    <hr/>
+
+    <!-- ─── 02: Technical Concepts ─── -->
+    <section id="technical">
+      <h2>🌐 Technical Concepts</h2>
+
+      <h3>Domain Name System (DNS)</h3>
+      <p>DNS is the internet's <strong>phonebook</strong> — it translates human-readable domain names into machine-readable IP addresses.</p>
+      <pre>www.google.com  →  142.250.x.x</pre>
+    </section>
+
+    <!-- ─── 03: DNS Flow ─── -->
+    <section id="dns-flow">
+      <h3>DNS Resolution Flow</h3>
+      <p>When you type a URL, a chain of servers is consulted — all in <strong>milliseconds</strong>:</p>
+
+      <div class="dns-flow">
+        <div class="flow-node highlight">👤 User (Browser)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node">🔄 Recursive Resolver (ISP)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node">🌍 Root Server</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node">🇮🇳 .IN TLD Server (NIXI)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node">🖥️ Authoritative Name Server</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node end">✅ Website IP Address</div>
+      </div>
+    </section>
+
+    <hr/>
+
+    <!-- ─── 04: DNS Records ─── -->
+    <section id="dns-records">
+      <h2>📋 DNS Records</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Record Type</th><th>Purpose</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>A</code></td><td>Maps domain to IPv4 address</td><td><code>example.in → 192.0.2.1</code></td></tr>
+            <tr><td><code>AAAA</code></td><td>Maps domain to IPv6 address</td><td><code>example.in → 2001:db8::1</code></td></tr>
+            <tr><td><code>MX</code></td><td>Specifies mail server</td><td><code>aspmx.l.google.com</code></td></tr>
+            <tr><td><code>CNAME</code></td><td>Alias of another domain</td><td><code>www → example.in</code></td></tr>
+            <tr><td><code>NS</code></td><td>Specifies authoritative name servers</td><td><code>ns1.registry.in</code></td></tr>
+            <tr><td><code>TXT</code></td><td>Verification, SPF, DKIM, etc.</td><td>SPF, Google verification</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr/>
+
+    <!-- ─── 05: Infrastructure ─── -->
+    <section id="infrastructure">
+      <h2>🏗️ .IN Registry Infrastructure</h2>
+
+      <h3>Authoritative TLD Name Servers</h3>
+      <pre>ns1.registry.in
+ns2.registry.in
+ns3.registry.in
+ns4.registry.in</pre>
+      <p><strong>Purpose:</strong> High availability &nbsp;·&nbsp; Redundancy &nbsp;·&nbsp; Fault tolerance &nbsp;·&nbsp; Fast DNS responses globally</p>
+
+      <h3>Registry vs Registrar</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th></th><th>Registry (NIXI)</th><th>Registrar</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Who</strong></td>
+              <td>NIXI</td>
+              <td>GoDaddy, Namecheap, Hostinger, BigRock</td>
+            </tr>
+            <tr>
+              <td><strong>Role</strong></td>
+              <td>Maintains the master database of all .IN domains</td>
+              <td>Companies through which end-users register domains</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>EPP — Extensible Provisioning Protocol</h3>
+      <p>The secure protocol used for communication between <strong>Registrar ↔ Registry (NIXI)</strong>.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0;">
+        <div>
+          <p style="font-weight:600; color:var(--primary); margin-bottom:6px;">EPP Functions</p>
+          <ul>
+            <li>Register a domain</li>
+            <li>Renew a domain</li>
+            <li>Transfer a domain</li>
+            <li>Update nameservers</li>
+            <li>Manage contact info</li>
+          </ul>
+        </div>
+        <div class="callout" style="margin:0; align-self:start;">
+          <strong>Default Port:</strong> TCP 700<br/><br/>
+          EPP ensures secure, standardized communication so all registrars interact with NIXI in the same structured way.
+        </div>
+      </div>
+    </section>
+
+    <hr/>
+
+    <!-- ─── 06: Security & SEO ─── -->
+    <section id="security">
+      <h2>🔒 DNS Security &amp; Protocols</h2>
+
+      <h3>DNSSEC — DNS Security Extensions</h3>
+      <p>DNSSEC protects DNS responses from tampering and forgery:</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0;">
+        <div class="callout" style="margin:0;">
+          <strong>🚫 Protects against:</strong><br/>
+          • DNS Spoofing<br/>
+          • Cache Poisoning<br/>
+          • Data Tampering
+        </div>
+        <div class="callout" style="margin:0;">
+          <strong>✅ Ensures:</strong><br/>
+          • Data Authenticity<br/>
+          • Data Integrity<br/>
+          • Trusted DNS chain
+        </div>
+      </div>
+
+      <h3>IPv4 vs IPv6</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Feature</th><th>IPv4</th><th>IPv6</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Address Size</td><td>32-bit</td><td>128-bit</td></tr>
+            <tr><td>Format</td><td><code>192.168.1.1</code></td><td><code>2001:db8::1</code></td></tr>
+            <tr><td>.IN Registry Support</td><td>✅ Yes</td><td>✅ Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Email Routing via MX Records</h3>
+      <p>The MX record tells the internet which mail server to deliver emails to:</p>
+      <pre>Priority 1 → aspmx.l.google.com</pre>
+
+      <h3>🌍 Internationalized Domain Names (IDN)</h3>
+      <p>IDNs allow domain names in local scripts. NIXI promotes <strong><code>.भारत</code></strong> for India's multilingual internet.</p>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:10px 0;">
+        <div class="callout" style="margin:0; text-align:center;">🗣️<br/><strong>Native language</strong><br/>support</div>
+        <div class="callout" style="margin:0; text-align:center;">🌐<br/><strong>Digital</strong><br/>inclusion</div>
+        <div class="callout" style="margin:0; text-align:center;">🔤<br/><strong>Non-English</strong><br/>internet access</div>
+      </div>
+
+      <h3>📈 SEO and .IN Domains</h3>
+      <ul>
+        <li>Google does <strong>NOT</strong> rank <code>.IN</code> domains higher simply because of the extension.</li>
+        <li><code>.IN</code> is <strong>geo-targeted to India</strong> — ideal for Indian audiences.</li>
+        <li>Rankings depend on: <strong>Content quality</strong> · <strong>Backlinks</strong> · <strong>User experience</strong> · <strong>Site speed</strong> · <strong>Technical SEO</strong></li>
+      </ul>
+    </section>
+
+    <hr/>
+
+    <!-- ─── 07: Glossary ─── -->
+    <section id="glossary">
+      <h2>📖 Glossary of Terms</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Term</th><th>Full Form / Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>ccTLD</code></td><td>Country Code Top-Level Domain (e.g., .IN for India)</td></tr>
+            <tr><td><code>gTLD</code></td><td>Generic Top-Level Domain (.com, .org, .net)</td></tr>
+            <tr><td><code>DNS</code></td><td>Domain Name System — translates names to IP addresses</td></tr>
+            <tr><td><code>DNSSEC</code></td><td>DNS Security Extensions — authenticates DNS responses</td></tr>
+            <tr><td><code>Registry</code></td><td>Database operator of a TLD (NIXI for .IN)</td></tr>
+            <tr><td><code>Registrar</code></td><td>Domain-selling company (GoDaddy, Namecheap etc.)</td></tr>
+            <tr><td><code>EPP</code></td><td>Extensible Provisioning Protocol (TCP port 700)</td></tr>
+            <tr><td><code>WHOIS / RDAP</code></td><td>Domain registration information lookup protocol</td></tr>
+            <tr><td><code>TTL</code></td><td>Time To Live — DNS cache duration in seconds</td></tr>
+            <tr><td><code>IDN</code></td><td>Internationalized Domain Name (e.g., .भारत)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr/>
+
+    <!-- ─── Interesting Facts ─── -->
+    <section id="facts">
+      <h2>💡 Interesting Facts</h2>
+      <div class="facts-grid">
+        <div class="fact-card">
+          <span class="fact-num">01</span>
+          <code>.IN</code> is India's official ccTLD, managed exclusively by NIXI since 2005.
+        </div>
+        <div class="fact-card">
+          <span class="fact-num">02</span>
+          NIXI also promotes <strong><code>.भारत</code></strong> to support multilingual internet adoption in India.
+        </div>
+        <div class="fact-card">
+          <span class="fact-num">03</span>
+          DNS resolves domain names to IPs in <strong>milliseconds</strong> — across Root → TLD → Authoritative servers.
+        </div>
+        <div class="fact-card">
+          <span class="fact-num">04</span>
+          Websites can change their IP without changing their domain name — DNS maps names to IPs dynamically.
+        </div>
+        <div class="fact-card">
+          <span class="fact-num">05</span>
+          Registrars communicate securely with NIXI's registry using <strong>EPP</strong> over TCP port 700.
+        </div>
+        <div class="fact-card">
+          <span class="fact-num">06</span>
+          NIXI's 4 authoritative TLD name servers provide redundancy and fault tolerance for <code>.IN</code> resolution.
+        </div>
+      </div>
+    </section>
+
+    <hr/>
+
+    <!-- ─── 08: Questions ─── -->
+    <section id="questions">
+      <h2>❓ Questions Asked in Session</h2>
+      <div class="qa-item">
+        <div class="qa-num">1</div>
+        <div class="qa-text">How does NIXI detect and mitigate DNS abuse such as <strong>phishing</strong> and <strong>domain hijacking</strong>?</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-num">2</div>
+        <div class="qa-text">Does NIXI use <strong>Anycast</strong> routing for its authoritative DNS infrastructure?</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-num">3</div>
+        <div class="qa-text">What measures are taken to ensure high availability during <strong>DDoS attacks</strong>?</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-num">4</div>
+        <div class="qa-text">How is <strong>DNSSEC adoption</strong> being encouraged among .IN domain registrants?</div>
+      </div>
+      <div class="qa-item" style="border-bottom:none;">
+        <div class="qa-num">5</div>
+        <div class="qa-text">What future improvements are planned for the .IN registry — especially regarding <strong>IPv6</strong>, DNS security, and <strong>AI-assisted monitoring</strong>?</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="doc-footer">
+    <span>NIXI Internship Notes &nbsp;•&nbsp; Day 02 &nbsp;•&nbsp; <strong>Abhay Gupta</strong></span>
+    <span>National Internet Exchange of India (NIXI) &nbsp;•&nbsp; 14 July 2026</span>
+  </footer>
+
+</div><!-- /.page -->
+
+</body>
+</html>

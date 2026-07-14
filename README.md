@@ -8,10 +8,15 @@
 
 ```
 NIXI_Intern_Work/
-├── certificates/       # Earned certificates (PDF/images)
-├── daily-logs/         # Day-by-day learning notes (Markdown)
-├── resources/          # Useful links, references, study material & PDF rules
-└── README.md           # This file
+├── certificates/        # Earned certificates (PDF/images)
+├── daily-logs/          # Day-by-day learning notes (Markdown)
+├── presentations/       # Slides & PDFs shared by presenters
+│   └── [Org-Month]/     # One folder per presenter/session
+│       ├── slide.pdf    # Original file
+│       └── notes.md     # Session mapping + personal notes
+├── exports/             # Print-ready HTML/PDF exports of session notes
+├── resources/           # Links, references, study material & PDF rules
+└── README.md            # This file
 ```
 
 ---
@@ -30,6 +35,16 @@ NIXI_Intern_Work/
 | Certificate | Issuer | Date |
 |-------------|--------|------|
 | [ICANN Universal Acceptance](certificates/ICANN_Certificate_UA_Abhay_Gupta.pdf) | ICANN | 2026 |
+
+---
+
+## 📊 Presentations & Slide Decks
+
+| # | Presentation | Source | Mapped Session |
+|---|-------------|--------|----------------|
+| 01 | [Interisle Report — ALAC Jul 2026](presentations/Interisle-ALAC-Jul2026/Interisle_Report_ALAC_Jul2026.pdf) | Interisle Consulting Group | [Day 01 — ICANN & Internet Governance](daily-logs/day-01.md) |
+
+> 📁 See [presentations/README.md](presentations/README.md) for the full index and naming convention.
 
 ---
 

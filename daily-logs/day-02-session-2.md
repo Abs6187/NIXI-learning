@@ -1,4 +1,4 @@
-# Day 03 — ICANN & Internet Governance
+# Day 02 — Session 2: ICANN & Internet Governance
 
 **Date:** 2026-07-14  
 **Speaker:** Mr. Brijesh Jain  

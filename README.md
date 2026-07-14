@@ -23,11 +23,11 @@ NIXI_Intern_Work/
 
 ## 🗓️ Daily Learning Log
 
-| Day | Date | Topic | Speaker | Notes |
-|-----|------|-------|---------|-------|
-| 01  | 2026-07-14 | ICANN & Internet Governance | — | [Day 01](daily-logs/day-01.md) |
-| 02  | 2026-07-14 | .IN Domain & NIXI Registry Operations | Mr. Rishabh Dhaniya | [Day 02](daily-logs/day-02.md) |
-| 03  | 2026-07-14 | ICANN & Internet Governance | Mr. Brijesh Jain | [Day 03](daily-logs/day-03.md) |
+| Day | Date | Session | Topic | Speaker | Notes |
+|-----|------|---------|-------|---------|-------|
+| 01  | 2026-07-14 | Session 1 | ICANN & Internet Governance | — | [Day 01](daily-logs/day-01.md) |
+| 02  | 2026-07-14 | Session 1 | .IN Domain & NIXI Registry Operations | Mr. Rishabh Dhaniya | [Day 02 Session 1](daily-logs/day-02-session-1.md) |
+| 02  | 2026-07-14 | Session 2 | ICANN & Internet Governance | Mr. Brijesh Jain | [Day 02 Session 2](daily-logs/day-02-session-2.md) |
 
 ---
 

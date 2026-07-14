@@ -50,7 +50,8 @@
 ## 🔗 Related Resources
 
 - [Day 01 Notes](../../daily-logs/day-01.md) — ICANN & Internet Governance
-- [Day 02 Notes](../../daily-logs/day-02.md) — .IN Domain & DNS (Mr. Rishabh Dhaniya)
+- [Day 02 Session 1 Notes](../../daily-logs/day-02-session-1.md) — .IN Domain & DNS (Mr. Rishabh Dhaniya)
+- [Day 02 Session 2 Notes](../../daily-logs/day-02-session-2.md) — ICANN & Internet Governance (Mr. Brijesh Jain)
 - [References](../../resources/references.md)
 
 ---
